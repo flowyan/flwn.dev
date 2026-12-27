@@ -24,22 +24,22 @@ const socials: Social[] = [
 ];
 ---
 
-<div class="adBoard">
-  {socials.map((ad) => (
+<div class="socials">
+  {socials.map((social) => (
     <a
-      href={ad.link}
+      href={social.link}
       target="_blank"
       rel="noopener noreferrer"
-      style={`background-color: ${ad.bgColor};`}
-      data-color={ad.bgColor}
+      style={`background-color: ${social.bgColor};`}
+      data-color={social.bgColor}
     >
-      {ad.title}
+      {social.title}
     </a>
   ))}
 </div>
 
 <style>
-  .adBoard {
+  .socials {
     width: 100%;
     height: 50px;
     display: flex;
@@ -52,12 +52,12 @@ const socials: Social[] = [
     );
   }
 
-  .adBoard a {
+  .socials a {
     display: flex;
     justify-content: center;
     align-items: center;
     font-weight: bold;
-    text-shadow: 0 0 15px var(--primary);
+    text-shadow: 0 0 15px var(--module-background-hover);
     border: 3px solid var(--module-border);
     transition: all 0.3s;
     width: 100%;

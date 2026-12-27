@@ -10,56 +10,94 @@ import AdBoard from "../components/AdBoard.astro";
 import BlogsModule from "../components/BlogsModule.astro";
 import Socials from "../components/Socials.astro";
 import LastFmModule from "../components/LastFmModule/LastFmModule";
+import Logo from "../components/Logo.astro";
 ---
 
 <Layout>
-  <div class="modulesContainer flex flex-col gap-4 items-center h-full">
-    <Module
-      title="welcome"
-      titleDescription="welcome to my website!"
-      icon={tequilaPic.src}
-      iconDescription="my (grandma's) awesome fucking cat"
-    >
-      <div class="flex flex-row gap-4">
-        <span>
-          <ClickableFlwn />
-        </span>
-        <div class="flex flex-col gap-2 justify-between">
-          <p>Hi, I'm Flowyan and this is my website.</p>
-          <p>
-            I'm a software developer that loves to code silly things and do web
-            development for work.
-            <br />I love coding in C# but was taught Java in high school and
-            that's mainly how I got into programming. I know C#, Java/Kotlin,
-            JavaScript/TypeScript and for web development I use React and
-            Next.js mostly because of my job.
-          </p>
-          <p>tl;dr welcome to my silly little website and im epic</p>
+  <div class="pageContainer">
+    <Logo />
+    <div class="modulesContainer gap">
+      <Module
+        title="welcome"
+        titleDescription="welcome to my website!"
+        icon={tequilaPic.src}
+        iconDescription="my (grandma's) awesome fucking cat"
+      >
+        <div class="flex flex-row gap welcome">
+          <span class="clickableFlwn">
+            <ClickableFlwn />
+          </span>
+          <div class="flex flex-col gap-2 justify-between">
+            <p>Hi, I'm Flowyan and this is my website.</p>
+            <p>
+              I'm a software developer that loves to code silly things and do
+              web development for work.
+              <br />I love coding in C# but was taught Java in high school and
+              that's mainly how I got into programming. I know C#, Java/Kotlin,
+              JavaScript/TypeScript and for web development I use React and
+              Next.js mostly because of my job.
+            </p>
+            <p>tl;dr welcome to my silly little website and im epic</p>
+          </div>
         </div>
+      </Module>
+      <div class="flex flex-col gap w-full">
+        <div class="blogMusicSection flex gap justify-center">
+          <BlogsModule />
+          <LastFmModule client:load />
+        </div>
+        <Socials />
+        <!--<AdBoard />-->
       </div>
-    </Module>
-    <div class="flex flex-col gap-4 w-full">
-      <div class="flex gap-4 justify-center">
-        <BlogsModule />
-        <LastFmModule client:load />
-      </div>
-      <Socials />
-      <!--<AdBoard />-->
-    </div>
 
-    <Module
-      title="projects"
-      titleDescription="the projects that i am proud of"
-      icon={fatass.src}
-      iconDescription="fat ass"
-    >
-      Projects will be added soon :)
-    </Module>
+      <Module
+        title="projects"
+        titleDescription="the projects that i am proud of"
+        icon={fatass.src}
+        iconDescription="fat ass"
+      >
+        Projects will be added soon :)
+      </Module>
+    </div>
   </div>
 </Layout>
 
 <style>
+  .pageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
   .modulesContainer {
     max-width: 1024px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+
+  .gap {
+    gap: calc(var(--spacing) * 4);
+  }
+
+  @media only screen and (max-width: 600px) {
+    .welcome {
+      flex-direction: column-reverse;
+
+      .clickableFlwn {
+        display: none;
+      }
+    }
+
+    .blogMusicSection {
+      flex-direction: column;
+    }
+
+    .gap {
+      gap: calc(var(--spacing) * 1.5);
+    }
   }
 </style>

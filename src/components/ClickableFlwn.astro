@@ -19,7 +19,7 @@ import flwnImage from "../assets/flwn.png";
   function playRandomSound() {
     const randomIndex = Math.floor(Math.random() * sounds.length);
     const sound = new Audio(`/sfx/${sounds[randomIndex]}`);
-    sound.volume = 0.5;
+    sound.volume = 0.35;
     sound.play();
   }
 
@@ -89,6 +89,12 @@ import flwnImage from "../assets/flwn.png";
     }
     100% {
       transform: rotate(0deg);
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    .flwn:hover {
+      animation: none;
     }
   }
 </style>

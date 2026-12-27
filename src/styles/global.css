@@ -28,8 +28,22 @@
   --font-style: normal;
 }
 
-html,
+html {
+  max-width: 100vw;
+  overflow-x: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 body {
+  overscroll-behavior: none;
+
   font-family: var(--font-family);
   font-weight: var(--font-weight);
   font-style: var(--font-style);
@@ -44,10 +58,4 @@ body {
   background: rgb(0, 24, 8);
 
   margin: 0;
-  width: 100%;
-  height: 100%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }

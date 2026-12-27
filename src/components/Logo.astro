@@ -15,6 +15,7 @@ const letters = ["F", "L", "W", "N", ".", "D", "E", "V"];
   $secondary_color: var(--secondary);
 
   .theHolderOfText {
+    margin-top: 2.5rem;
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
@@ -47,7 +48,8 @@ const letters = ["F", "L", "W", "N", ".", "D", "E", "V"];
     -o-user-select: none;
   }
 
-  .text:hover {
+  .text:hover,
+  .text:active {
     color: $secondary_color;
     animation: 1s ease-in-out 0s infinite alternate none running shake;
     transform-origin: center;
@@ -77,6 +79,20 @@ const letters = ["F", "L", "W", "N", ".", "D", "E", "V"];
 
     100% {
       transform: rotate(0deg) scale($scale);
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    .theHolderOfText {
+      margin-top: 0;
+      padding: 0;
+      border-bottom: 0;
+    }
+
+    .text,
+    .text:hover {
+      font-size: 3.5rem;
+      text-shadow: none;
     }
   }
 </style>
