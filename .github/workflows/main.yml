@@ -58,8 +58,9 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
   deploy:
+    needs: build
     runs-on: ubuntu-slim
-
+    continue-on-error: true
     steps:
       - name: Trigger Portainer container webhook
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
